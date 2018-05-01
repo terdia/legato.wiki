@@ -21,9 +21,9 @@ The entry point for your Legato framework project is the index.php file which lo
 
 `<VirtualHost *:80>`
 
-    `DocumentRoot /var/www/html/blog/public`
+    DocumentRoot /var/www/html/blog/public
 
-    `ServerName example.com`
+    ServerName example.com
 
 `</VirtualHost>`
 
