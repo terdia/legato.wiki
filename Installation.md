@@ -19,13 +19,13 @@ and then run
 
 The entry point for your Legato framework project is the index.php file which located inside the public directory, of course, you're free to change this according to your need. If you choose to follow the default setup, then you may need to create an entry in /etc/httpd/vhosts (for apache users on Linux) similar to the following:
 
-`<VirtualHost *:80>
+`<VirtualHost *:80>`
 
-    DocumentRoot /var/www/html/blog/public
+    `DocumentRoot /var/www/html/blog/public`
 
-    ServerName example.com
+    `ServerName example.com`
 
-</VirtualHost>`
+`</VirtualHost>`
 
 **Restart Apache**
 
