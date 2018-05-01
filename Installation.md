@@ -1,5 +1,4 @@
 ## Requirements:
-***
 
 * PHP 7.1
 * Composer
@@ -17,7 +16,6 @@ and then run
 `$ composer dump-autoload`
 
 ## Running Your Project
-***
 
 The entry point for your Legato framework project is the index.php file which located inside the public directory, of course, you're free to change this according to your need. If you choose to follow the default setup, then you may need to create an entry in /etc/httpd/vhosts (for apache users on Linux) similar to the following:
 
@@ -31,4 +29,3 @@ The entry point for your Legato framework project is the index.php file which lo
 `$ service httpd restsart`
 
 Navigate to http://example.com, you should be able to view the app.
-***
