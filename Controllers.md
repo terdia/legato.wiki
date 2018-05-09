@@ -39,7 +39,8 @@ The location will be /app/controllers/UserFolder/UserController
 
 All controller should extend BaseController (this is already done for you if you created your controller using the inbuilt command line tool) in other to have access to Request, Guzzle Client and Sessions (Refer to individual docs to learn more).
 
-**You can reference request like so **
+**You can reference request like so**
+
 ```
 <?php
 $request = $this->request; // contains the entire request object
