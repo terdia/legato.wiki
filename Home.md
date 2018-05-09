@@ -1,4 +1,4 @@
-#Welcome to the legato wiki!
+# Welcome to the legato wiki!
 
 ## Table of Contents
 
