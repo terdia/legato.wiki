@@ -9,7 +9,6 @@ You should define your routes inside routes.php file which is located in the rou
     `$router->addRoute('GET', '/', 'App\Controllers\IndexController@show');`
 
     `//add routes here`
-
 `});`
 
 ### Defining GET Routes
@@ -31,7 +30,6 @@ The routes file should now look like so:
     `$router->addRoute('GET', '/about', 'App\Controllers\IndexController@about');`
 
     `$router->addRoute('POST', '/contact', 'App\Controllers\ContactController@save');`
-
 `});`
 
 `return $dispatcher;`
