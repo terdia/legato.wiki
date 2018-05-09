@@ -5,8 +5,11 @@ Legato Framework uses Nikic FastRoute for routing HTTP Request.
 You should define your routes inside routes.php file which is located in the routes folder when you install a fresh copy of Legato there will be one route defined like so 
 
 `$dispatcher = FastRoute\simpleDispatcher(function (FastRoute\RouteCollector $router){`
+
     `$router->addRoute('GET', '/', 'App\Controllers\IndexController@show');`
+
     `//add routes here`
+
 `});`
 
 ### Defining GET Routes
@@ -20,11 +23,15 @@ Defining POST Routes
 The routes file should now look like so:
 
 `$dispatcher = FastRoute\simpleDispatcher(function (FastRoute\RouteCollector $router){`
+
     `$router->addRoute('GET', '/', 'App\Controllers\IndexController@show');`
+
     `//add routes here`
 
     `$router->addRoute('GET', '/about', 'App\Controllers\IndexController@about');`
+
     `$router->addRoute('POST', '/contact', 'App\Controllers\ContactController@save');`
+
 `});`
 
 `return $dispatcher;`
