@@ -1,6 +1,6 @@
-Welcome to the legato wiki!
+#Welcome to the legato wiki!
 
-# Table of Content
+## Table of Contents
 
 1. [Introduction](https://github.com/terdia/legato/wiki/Welcome-to-the-legato)
 2. [Installation](https://github.com/terdia/legato/wiki/Installation)
