@@ -4,46 +4,91 @@ Legato Framework uses Nikic FastRoute for routing HTTP Request.
 
 You should define your routes inside routes.php file which is located in the routes folder when you install a fresh copy of Legato there will be one route defined like so 
 
-```
-<php
-$dispatcher = FastRoute\simpleDispatcher(function (FastRoute\RouteCollector $router){
+```php
 
-    $router->addRoute('GET', '/', 'App\Controllers\IndexController@show');
+<?php
 
-   //add routes here
+# routes/routes.php
+/**
+ * Your application routes go here
+ */
+use Legato\Framework\Routing\Route;
+
+Route::get('/', 'App\Controllers\IndexController@show');
+
+Route::get('/user/{id}', function ($id) {
+    echo 'Example route using closure '.$id;
 });
 ```
 
-### Defining GET Routes
+### Route with Closure or Callback
 
-```
-<?php
-
-$router->addRoute('GET', '/about', 'App\Controllers\IndexController@about');
-```
-
-### Defining POST Routes
-
-`$router->addRoute('POST', '/contact', 'App\Controllers\ContactController@save');`
-
-The routes file should now look like so:
+You can also define a route that uses a Closure or callback as the handler like so
 
 ```php
+
 <?php
-
-$dispatcher = FastRoute\simpleDispatcher(function (FastRoute\RouteCollector $router){
-    $router->addRoute('GET', '/', 'App\Controllers\IndexController@show');
-    //add routes here
-
-    $router->addRoute('GET', '/about', 'App\Controllers\IndexController@about');
-    $router->addRoute('POST', '/contact', 'App\Controllers\ContactController@save');
+Route::get('/user/{id}', function ($id) {
+    echo 'Example route using closure '.$id;
 });
 
-return $dispatcher;
 ```
 
 ### Route Controller
 
-When you define a route, you should also specify the fully qualified name of a controller and method that will be executed for example for the route /contact the controller is ContactController while the method to be executed is save, 'App\Controllers\ContactController@save'.
+```php
 
-Nikic FastRoute supports all of the major HTTP Verb, to learn more visit [Nikic FastRoute](https://github.com/nikic/FastRoute)
+<?php
+
+Route::post('/contact', 'App\Controllers\ContactController@save');
+
+When you define a controller route, you should also specify the fully qualified name of a controller and method that will be executed for example for the route /contact the controller is ContactController while the method to be executed is save, 'App\Controllers\ContactController@save'.
+
+
+### Defining GET Routes
+
+```php
+
+<?php
+
+Route::get('/', 'App\Controllers\IndexController@show');
+```
+
+### Defining POST Routes
+
+```php
+
+<?php
+
+Route::post('/contact', 'App\Controllers\ContactController@save');
+
+The Legato Route class supports all major HTTP Verbs (POST, GET, PUT, PATCH, DELETE) for example to create a route with PATCH HTTP verb simple do the following
+
+```php
+
+<?php 
+
+Route::patch('/profile', 'App\Controllers\ProfileController@update');
+
+```
+
+### Defining Route Group
+
+```php
+
+<?php
+
+Route::group('/admin', array(
+    ['GET', '/post', 'App\Controllers\PostController@show'],
+    
+    ['POST', '/post', 'App\Controllers\PostController@create'],
+
+    /**
+     * using closure within a route group
+     */
+    ['GET', '/post/delete', function() { 
+        echo  'post deleted';
+    }],
+));
+
+```
