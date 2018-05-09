@@ -22,7 +22,7 @@ $dispatcher = FastRoute\simpleDispatcher(function (FastRoute\RouteCollector $rou
 $router->addRoute('GET', '/about', 'App\Controllers\IndexController@about');
 ```
 
-Defining POST Routes
+### Defining POST Routes
 
 `$router->addRoute('POST', '/contact', 'App\Controllers\ContactController@save');`
 
