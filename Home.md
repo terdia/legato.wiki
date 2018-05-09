@@ -1,1 +1,9 @@
 Welcome to the legato wiki!
+
+# Table of Content
+
+1. [Introduction](https://github.com/terdia/legato/wiki/Welcome-to-the-legato)
+2. [Installation](https://github.com/terdia/legato/wiki/Installation)
+3. [Routing](https://github.com/terdia/legato/wiki/Routing)
+4. [Controllers](https://github.com/terdia/legato/wiki/Controllers)
+
