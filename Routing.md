@@ -21,18 +21,19 @@ Defining POST Routes
 
 The routes file should now look like so:
 
-`$dispatcher = FastRoute\simpleDispatcher(function (FastRoute\RouteCollector $router){`
+```php
+<?php
 
-    `$router->addRoute('GET', '/', 'App\Controllers\IndexController@show');`
+$dispatcher = FastRoute\simpleDispatcher(function (FastRoute\RouteCollector $router){
+    $router->addRoute('GET', '/', 'App\Controllers\IndexController@show');
+    //add routes here
 
-    `//add routes here`
+    $router->addRoute('GET', '/about', 'App\Controllers\IndexController@about');
+    $router->addRoute('POST', '/contact', 'App\Controllers\ContactController@save');
+});
 
-    `$router->addRoute('GET', '/about', 'App\Controllers\IndexController@about');`
-
-    `$router->addRoute('POST', '/contact', 'App\Controllers\ContactController@save');`
-`});`
-
-`return $dispatcher;`
+return $dispatcher;
+```
 
 ### Route Controller
 
