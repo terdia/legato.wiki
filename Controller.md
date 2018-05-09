@@ -25,6 +25,7 @@ class UserController extends BaseController
 {
     
 }
+?>
 ```
 
 if you like to place your controller in a subfolder then do the following
@@ -42,6 +43,7 @@ All controller should extend BaseController (this is already done for you if you
 ```
 <?php
 $request = $this->request; // contains the entire request object
+?>
 ```
 
 ### A more complete example 
@@ -72,4 +74,5 @@ class UserController extends BaseController
         view('home.twig', compact($sessionUsername));
     }
 }
+?>
 ```
