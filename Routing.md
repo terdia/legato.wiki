@@ -42,6 +42,8 @@ Route::get('/user/{id}', function ($id) {
 
 Route::post('/contact', 'App\Controllers\ContactController@save');
 
+```
+
 When you define a controller route, you should also specify the fully qualified name of a controller and method that will be executed for example for the route /contact the controller is ContactController while the method to be executed is save, 'App\Controllers\ContactController@save'.
 
 
@@ -52,6 +54,7 @@ When you define a controller route, you should also specify the fully qualified 
 <?php
 
 Route::get('/', 'App\Controllers\IndexController@show');
+
 ```
 
 ### Defining POST Routes
@@ -61,6 +64,8 @@ Route::get('/', 'App\Controllers\IndexController@show');
 <?php
 
 Route::post('/contact', 'App\Controllers\ContactController@save');
+
+```
 
 The Legato Route class supports all major HTTP Verbs (POST, GET, PUT, PATCH, DELETE) for example to create a route with PATCH HTTP verb simple do the following
 
