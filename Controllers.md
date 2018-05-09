@@ -15,9 +15,11 @@ then type
 
 $ php Legato add:controller UserController
 ```
+
 This will create a new class inside app/controllers like so, /app/controllers/UserController in the namespace namespace App\Controllers
 
-```
+```php
+
 <?php
 namespace App\Controllers;
 
@@ -26,6 +28,7 @@ class UserController extends BaseController
     
 }
 ?>
+
 ```
 
 if you like to place your controller in a subfolder then do the following
@@ -41,16 +44,20 @@ All controller should extend BaseController (this is already done for you if you
 
 **You can reference request like so**
 
-```
+```php
+
 <?php
+
 $request = $this->request; // contains the entire request object
-?>
+
 ```
 
 ### A more complete example 
 
-```
+```php
+
 <?php
+
 namespace App\Controllers;
 
 class UserController extends BaseController
@@ -75,5 +82,5 @@ class UserController extends BaseController
         view('home.twig', compact($sessionUsername));
     }
 }
-?>
+
 ```
