@@ -27,8 +27,8 @@ the structure will look like so
 ```
 
 resources
-| -- views
-| --- about.blade.php
+|---views
+|       about.blade.php
 
 ```
 
@@ -41,8 +41,8 @@ the structure will look like so
 ```
 
 resources
-| -- views
-| --- about.twig
+|---views
+|       about.twig
 
 ```
 
