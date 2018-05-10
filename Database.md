@@ -37,7 +37,7 @@ The get method returns an `Illuminate\Support\Collection` containing the results
 
  foreach ($users as $user)
  {
-    echo $user->name;
+    echo $user->username;
  }
 
 ```
