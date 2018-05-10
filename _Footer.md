@@ -1,0 +1,1 @@
+Legato is a trademark of Osayawe Ogbemudia Terry. Copyright © Osayawe Ogbemudia Terry.
