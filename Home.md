@@ -6,4 +6,7 @@
 2. [Installation](https://github.com/terdia/legato/wiki/Installation)
 3. [Routing](https://github.com/terdia/legato/wiki/Routing)
 4. [Controllers](https://github.com/terdia/legato/wiki/Controllers)
+5. [Views](https://github.com/terdia/legato/wiki/Views)
+
+
 
