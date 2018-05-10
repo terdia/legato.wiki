@@ -1,4 +1,7 @@
-Legato framework supports two main templating engine out of the box; Twig and Blade.
+Legato framework supports two main templating engine out of the box: 
+
+1. Twig and 
+1. Blade.
 
 The default template engine is Twig, of course, you can easily switch to Blade or use raw PHP if you like, to change your template engine update your .env file as follow:
 
@@ -8,7 +11,7 @@ The default template engine is Twig, of course, you can easily switch to Blade o
 TEMPLATE_ENGINE=twig
 ```
 
-### updated 
+### Using Blade
 
 ```
 TEMPLATE_ENGINE=blade
@@ -47,3 +50,49 @@ resources
 ```
 
 ## Loading a view
+
+Loading a view is very simple using the global `view` helper function, which accepts two arguements:
+
+1. The name of the view or file to load and 
+1. Optional data array 
+
+consider the following example showing how to load the about page from above:
+
+```php
+
+<?php
+namespace App\Controllers;
+
+class IndexController extends BaseController
+{
+
+    public function show()
+    {
+        view('about.twig');
+    }
+}
+
+```
+when using blade you don't need to specify the extension 
+
+```php
+
+<?php
+namespace App\Controllers;
+
+class IndexController extends BaseController
+{
+
+    public function show()
+    {
+        view('about');
+    }
+}
+
+```
+
+
+
+
+
+
