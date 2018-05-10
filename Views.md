@@ -91,6 +91,33 @@ class IndexController extends BaseController
 
 ```
 
+### Twig Global Variables
+
+If you wish to declare variables when using twig simply add it to the file `config/twig.php` for example to declare a global variable called `app_name` we can do the following:
+
+```php
+
+<?php
+
+return [
+    'twig_global' => [
+        'app_name' => getenv('APP_NAME'),
+    ]
+];
+
+```
+
+then inside the view, we can reference it like so: 
+
+```twig
+
+{% block title %} {{ app_name }}{% endblock %}
+
+```
+
+
+
+
 
 
 
