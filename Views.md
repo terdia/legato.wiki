@@ -26,9 +26,9 @@ the structure will look like so
 
 ```
 
--resources
---views
----about.blade.php
+resources
+| -- views
+| --- about.blade.php
 
 ```
 
@@ -40,8 +40,10 @@ the structure will look like so
 
 ```
 
--resources
---views
----about.blade.php
+resources
+| -- views
+| --- about.twig
 
 ```
+
+## Loading a view
