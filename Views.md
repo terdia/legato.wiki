@@ -16,4 +16,32 @@ TEMPLATE_ENGINE=blade
 
 ## Creating a View
 
-Typically all views should be created inside ```resources/views``` folder
+Typically all views should be created inside ```resources/views``` folder, depending on the templating engine you choose you will then have to create files that correspond to that template engine for example if you choose to use Blade as your template engine then your file extension should end with .blade.php so if you're creating an about us page you might do the following:
+
+### Blade
+
+about.blade.php 
+
+the structure will look like so
+
+```
+
+-resources
+--views
+---about.blade.php
+
+```
+
+### Twig
+
+about.twig 
+
+the structure will look like so
+
+```
+
+-resources
+--views
+---about.blade.php
+
+```
