@@ -29,7 +29,7 @@ $users = DB::table('users')->get();
 
 ```
 
-this will return an Eloquent collection which you can then loop through like so
+The get method returns an `Illuminate\Support\Collection` containing the results where each result is an instance of the `PHP StdClass object`. You may access each column's value by accessing the column as a property of the object:
 
 ```php
 
