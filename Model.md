@@ -46,5 +46,20 @@ if you chooe to create your model manually ensure to add
 
 **Table Names**
 
-> Note that we did not tell Eloquent which table to use for our Flight model. By convention, the "snake case", plural name of the class will be used as the table name unless another name is explicitly specified. So, in this case, Eloquent will assume the Flight model stores records in the flights table. You may specify a custom table by defining a table property on your model:
+Note that we did not tell Eloquent which table to use for our User model. By convention, the "snake case", plural name of the class will be used as the table name unless another name is explicitly specified. So, in this case, Eloquent will assume the User model stores records in the users table. You may specify a custom table by defining a table property on your model:
+
+```php
+
+<?php
+
+namespace App\Models;
+
+use Legato\Framework\Fluent;
+
+class User extends Fluent
+{
+    protected $table = 'my_users';
+}
+
+```
 
