@@ -106,6 +106,8 @@ $param['body'] should be an array of key/value pairs the key can be accessed ins
 
 ```
 
+`$data['text']` will be 'This is the test that will be inserted into the view' while `$data['name']` will be 'Jake Pattern'
+
 ### Sending Mail with Attachment
 
 To add an attachment to your mail simple add a `file` key to the `$params` array like so
