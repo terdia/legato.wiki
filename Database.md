@@ -59,8 +59,11 @@ echo $user->name;
 If you don't even need an entire row, you may extract a single value from a record using the value method. This method will return the value of the column directly:
 
 ```php
+
 <?php
+
 $email = DB::table('users')->where('name', 'John')->value('email');
+
 ```
 
 **Retrieving A List Of Column Values**
@@ -70,7 +73,6 @@ If you would like to retrieve a Collection containing the values of a single col
 ```php
 
 <?php
-
 
 $titles = DB::table('roles')->pluck('title');
 
