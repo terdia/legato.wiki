@@ -7,6 +7,8 @@
 3. [Routing](https://github.com/terdia/legato/wiki/Routing)
 4. [Controllers](https://github.com/terdia/legato/wiki/Controllers)
 5. [Views](https://github.com/terdia/legato/wiki/Views)
+6. [Database](https://github.com/terdia/legato/wiki/Database)
+7. [Model](https://github.com/terdia/legato/wiki/Model)
 
 
 
