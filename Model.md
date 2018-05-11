@@ -118,5 +118,40 @@ class User extends Fluent
 
 ```
 
+### Retrieving Models
+
+Once you have created a model and its associated database table, you are ready to start retrieving data from your database. Think of each Eloquent model as a powerful query builder allowing you to fluently query the database table associated with the model. For example:
+
+```php
+
+<?php
+
+use App\Models\User;
+
+$users = User::all();
+
+foreach (users as $user) {
+    echo $user->username;
+}
+
+```
+
+**Adding Additional Constraints**
+
+The Eloquent all method will return all of the results in the model's table. Since each Eloquent model serves as a query builder, you may also add constraints to queries, and then use the get method to retrieve the results:
+
+```php
+
+<?php
+
+$users = User::where('activated', 1)
+               ->orderBy('created_at', 'desc')
+               ->take(5)
+               ->get();
+
+```
+
+Since Eloquent models are query builders, you should review all of the methods available on the query builder. You may use any of these methods in your Eloquent queries.
+
 Most of the content of this page is directly copied from Laravel documentation for [Eloquent ORM](https://laravel.com/docs/5.6/eloquent#defining-models), visit the link to learn more.
 
