@@ -158,4 +158,4 @@ return DB::table('orders')->where('finalized', 1)->doesntExist();
 
 ```
 
-Most of the content of this page is directly copied from Laravel documentation for [Database Query Builder](https://laravel.com/docs/5.6/queries). 
+Most of the content of this page is directly copied from Laravel documentation for [Database Query Builder](https://laravel.com/docs/5.6/queries), visit the link to learn more. 
