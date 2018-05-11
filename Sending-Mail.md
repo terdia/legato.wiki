@@ -108,18 +108,14 @@ $param['body'] should be an array of key/value pairs the key can be accessed ins
 
 ### Sending Mail with Attachment
 
-To add an attachment to your mail simple add a file key to the params array like so
+To add an attachment to your mail simple add a `file` key to the `$params` array like so
 
 ```php
 
 <?php
 
 $params = [
-     'to' => ['example@test.com' => 'name'],
-     'from' => ['no-reply@legato.com' => 'name'],
-     'subject' => 'Sending mail from Legato Framework',
-     'body' => ['text' => 'This is the test that will be inserted into the view', 'name' => 'Jake Pattern'],
-     'view' => 'emails/welcome.php',
+     ...,
      'file' => 'path_to_file',
  ];
 
@@ -129,6 +125,49 @@ $result = Mail::send($params);
 
 **Legato current supports single file attachment. **
 
+**Setting replyTo Address**
 
+To set a reply to address simple add `replyTo` key to your `$params` array like so
 
+```php
 
+<?php
+
+$params = [
+     ...,
+     'replyTo' => 'reply@legato.com',
+ ];
+
+```
+
+**Adding Carbon Copy (cc) Addresses**
+
+To add cc addresses simple add `cc` key to your `$params` array like so
+
+```php
+
+<?php
+
+$params = [
+     ...,
+     'cc' => ['cc_1@legato.com' => 'John Doe', 'cc_1@legato.com'], 
+ ];
+
+```
+
+**Adding Blind Carbon Copy (bcc) Addresses**
+
+To add bcc addresses simple add `bcc` key to your `$params` array like so
+
+```php
+
+<?php
+
+$params = [
+     ...,
+     'bcc' => ['bcc_1@legato.com' => 'John Doe', 'bcc_1@legato.com'], 
+ ];
+
+```
+
+**Note that when using Mialgun API bcc and cc addresses will be combined with to address and all recipients can see who each others email address**
