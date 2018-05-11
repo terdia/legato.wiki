@@ -1,4 +1,4 @@
-The legato framework makes it easy for you to connect and manipulate database content via support for Laravel Eloquent ORM out of the box.
+The legato framework makes it easy for you to connect and manipulate database content via support for illuminate database out of the box.
 
 ## Connecting to a Database
 
