@@ -176,4 +176,69 @@ If you already have a query builder instance and you wish to add a column to its
 
 `$users = $query->addSelect('age')->get();`
 
+### Inserts
+
+The query builder also provides an insert method for inserting records into the database table. The insert method accepts an array of column names and values:
+
+DB::table('users')->insert(
+    ['email' => 'john@example.com', 'votes' => 0]
+);
+
+You may even insert several records into the table with a single call to insert by passing an array of arrays. Each array represents a row to be inserted into the table:
+
+```php
+
+<?php
+
+DB::table('users')->insert([
+    ['email' => 'taylor@example.com', 'votes' => 0],
+    ['email' => 'dayle@example.com', 'votes' => 0]
+]);
+
+```
+
+**Auto-Incrementing IDs**
+
+If the table has an auto-incrementing id, use the insertGetId method to insert a record and then retrieve the ID:
+
+```php
+
+<?php
+
+$id = DB::table('users')->insertGetId(
+    ['email' => 'john@example.com', 'votes' => 0]
+);
+
+```
+
+When using PostgreSQL the insertGetId method expects the auto-incrementing column to be named id. If you would like to retrieve the ID from a different "sequence", you may pass the column name as the second parameter to the insertGetId method.
+
+### Updates
+
+Of course, in addition to inserting records into the database, the query builder can also update existing records using the update method. The update method, like the insert method, accepts an array of column and value pairs containing the columns to be updated. You may constrain the update query using where clauses:
+
+```php
+
+<?php
+
+DB::table('users')
+            ->where('id', 1)
+            ->update(['votes' => 1]);
+
+```
+
+**Updating JSON Columns**
+
+When updating a JSON column, you should use -> syntax to access the appropriate key in the JSON object. This operation is only supported on databases that support JSON columns:
+
+```php
+
+<?php
+
+DB::table('users')
+            ->where('id', 1)
+            ->update(['options->enabled' => true]);
+
+```
+
 Most of the content of this page is directly copied from Laravel documentation for [Database Query Builder](https://laravel.com/docs/5.6/queries), visit the link to learn more. 
