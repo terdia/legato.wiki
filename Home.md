@@ -9,6 +9,9 @@
 5. [Views](https://github.com/terdia/legato/wiki/Views)
 6. [Database](https://github.com/terdia/legato/wiki/Database)
 7. [Model](https://github.com/terdia/legato/wiki/Model)
+8. [Sending Mail](https://github.com/terdia/legato/wiki/Sending-Mail)
+
+
 
 
 
