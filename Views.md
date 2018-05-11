@@ -51,12 +51,16 @@ resources
 
 ## Loading a view
 
-Loading a view is very simple using the global `view` helper function, which accepts two arguements:
+Loading a view is very simple using the global `view` helper function, which accepts two arguments:
 
 1. The name of the view or file to load and 
 1. Optional data array 
 
-consider the following example showing how to load the about page from above:
+To load a particular view file you will use the following method:
+
+`view('name');`
+
+Consider the following example showing how to load the about page from within a controller:
 
 ```php
 
