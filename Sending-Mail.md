@@ -11,6 +11,7 @@ set `MAIL_DRIVER=smtp`
 **Credentials**
 
 ```
+
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_USERNAME=your_smtp_username
@@ -29,9 +30,78 @@ set `MAIL_DRIVER=mailgun`
 **Credentials**
 
 ```
+
 MAILGUN_DOMAIN=your_mailgun_domain
 MAILGUN_SECRET=your_mailgun_api_key
 
 ```
 
-### Sending Mail
+## Sending Mail
+
+To send an email simply do the following:
+
+```php
+
+<?php
+
+use Legato\Framework\Mail\Mail;
+
+ $params = [
+            'to' => ['example@test.com' => 'name'], //recipient name is optional
+            'from' => ['no-reply@legato.com' => 'name'], //sender name is optional
+            'subject' => 'Sending mail from Legato Framework',
+            'body' => 'This is the content'
+        ];
+      
+ $result = Mail::send($params);      
+
+```
+
+if your mail driver is set to SMTP `$result` variable will contain an integer which is the number of recipients that successfully sent to. if you're using mailgun as your driver you should access the message property of the `$result` variable to see the response.
+
+### Sending Mail with Template
+
+You can also specify a file that contains the body of the mail, to so that you first have create the file inside `resources/views` folder, for example lets say you want to all your email templates in a folder name emails you can do the following 
+
+create the folder in the right location `resources/views/emails` then create the actual file lets say welcome.php
+
+to send the mail using the file do the following
+
+```php
+
+<?php  
+
+$params = [
+            'to' => ['example@test.com' => 'name'],
+            'from' => ['no-reply@legato.com' => 'name'],
+            'subject' => 'Sending mail from Legato Framework',
+            'body' => ['text' => 'This is the test that will be inserted into the view', 'name' => 'Jake Pattern'],
+            'view' => 'emails/welcome.php',
+        ];
+
+$result = Mail::send($params);
+
+```
+
+$param['body'] should be an array of key/value pairs the key can be accessed inside the view like so: 
+
+```
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+</head>
+<body>
+    Dear <?php echo $data['name']?>,
+    
+    <p>
+        <?php echo $data['text'] ?>
+    </p>
+</body>
+</html>
+
+```
