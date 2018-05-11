@@ -42,6 +42,120 @@ The get method returns an `Illuminate\Support\Collection` containing the results
 
 ```
 
+**Retrieving A Single Row / Column From A Table**
+
+If you just need to retrieve a single row from the database table, you may use the first method. This method will return a single StdClass object:
+
+```php
+
+<?php
+
+$user = DB::table('users')->where('name', 'John')->first();
+
+echo $user->name;
+
+```
+
+If you don't even need an entire row, you may extract a single value from a record using the value method. This method will return the value of the column directly:
+
+```php
+<?php
+$email = DB::table('users')->where('name', 'John')->value('email');
+```
+
+**Retrieving A List Of Column Values**
+
+If you would like to retrieve a Collection containing the values of a single column, you may use the pluck method. In this example, we'll retrieve a Collection of role titles:
+
+```php
+
+<?php
 
 
+$titles = DB::table('roles')->pluck('title');
 
+foreach ($titles as $title) {
+    echo $title;
+}
+
+```
+
+You may also specify a custom key column for the returned Collection:
+
+```php
+
+<?php
+
+$roles = DB::table('roles')->pluck('title', 'name');
+
+foreach ($roles as $name => $title) {
+    echo $title;
+}
+
+```
+
+**Chunking Results**
+
+If you need to work with thousands of database records, consider using the chunk method. This method retrieves a small chunk of the results at a time and feeds each chunk into a Closure for processing. This method is very useful for writing Artisan commands that process thousands of records. For example, let's work with the entire users table in chunks of 100 records at a time:
+
+```php
+
+<?php
+
+DB::table('users')->orderBy('id')->chunk(100, function ($users) {
+    foreach ($users as $user) {
+        //
+    }
+});
+
+```
+
+You may stop further chunks from being processed by returning false from the Closure:
+
+```php
+
+<?php
+
+DB::table('users')->orderBy('id')->chunk(100, function ($users) {
+    // Process the records...
+
+    return false;
+});
+
+```
+
+**Aggregates**
+
+The query builder also provides a variety of aggregate methods such as count, max, min, avg, and sum. You may call any of these methods after constructing your query:
+
+```php
+
+<?php
+
+$users = DB::table('users')->count();
+
+$price = DB::table('orders')->max('price');
+
+Of course, you may combine these methods with other clauses:
+
+$price = DB::table('orders')
+                ->where('finalized', 1)
+                ->avg('price');
+
+```
+
+**Determining If Records Exist**
+
+Instead of using the count method to determine if any records exist that match your query's constraints, you may use the exists and doesntExist methods:
+
+```PHP
+
+<?php
+
+return DB::table('orders')->where('finalized', 1)->exists();
+
+return DB::table('orders')->where('finalized', 1)->doesntExist();
+
+```
+
+Most of the content of this page is directly copied from Laravel documentation for [Database Query Builder](https://laravel.com/docs/5.6/queries). 
