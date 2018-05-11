@@ -72,12 +72,12 @@ to send the mail using the file do the following
 <?php  
 
 $params = [
-            'to' => ['example@test.com' => 'name'],
-            'from' => ['no-reply@legato.com' => 'name'],
-            'subject' => 'Sending mail from Legato Framework',
-            'body' => ['text' => 'This is the test that will be inserted into the view', 'name' => 'Jake Pattern'],
-            'view' => 'emails/welcome.php',
-        ];
+     'to' => ['example@test.com' => 'name'],
+     'from' => ['no-reply@legato.com' => 'name'],
+     'subject' => 'Sending mail from Legato Framework',
+     'body' => ['text' => 'This is the test that will be inserted into the view', 'name' => 'Jake Pattern'],
+     'view' => 'emails/welcome.php',
+ ];
 
 $result = Mail::send($params);
 
@@ -105,3 +105,30 @@ $param['body'] should be an array of key/value pairs the key can be accessed ins
 </html>
 
 ```
+
+### Sending Mail with Attachment
+
+To add an attachment to your mail simple add a file key to the params array like so
+
+```php
+
+<?php
+
+$params = [
+     'to' => ['example@test.com' => 'name'],
+     'from' => ['no-reply@legato.com' => 'name'],
+     'subject' => 'Sending mail from Legato Framework',
+     'body' => ['text' => 'This is the test that will be inserted into the view', 'name' => 'Jake Pattern'],
+     'view' => 'emails/welcome.php',
+     'file' => 'path_to_file',
+ ];
+
+$result = Mail::send($params);
+
+```
+
+**Legato current supports single file attachment. **
+
+
+
+
