@@ -115,3 +115,8 @@ class User extends Fluent
     const CREATED_AT = 'creation_date';
     const UPDATED_AT = 'last_update';
 }
+
+```
+
+Most of the content of this page is directly copied from Laravel documentation for [Eloquent ORM](https://laravel.com/docs/5.6/eloquent#defining-models), visit the link to learn more.
+
