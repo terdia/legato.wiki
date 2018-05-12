@@ -34,3 +34,22 @@ The entry point for your Legato framework project is the index.php file which lo
 `$ service httpd restsart`
 
 Navigate to http://example.com, you should be able to view the app.
+
+## Running Your Project Without VirtualHost
+
+if you choose to run your project without VirtualHost, for example, accessing it with http://localhost/blog/public then ensure to update your .htaccess file as follows:
+
+add RewriteBase or uncomment it if already in the .htaccess file
+
+```.htaccess
+
+RewriteEngine on
+
+RewriteBase /public
+
+RewriteCond %{REQUEST_FILENAME} !-f
+
+RewriteRule . index.php [L]
+
+```
+then also remember to update css and javascript path from `/css/all.css` absolute to `css.all.css` relative.
