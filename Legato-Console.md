@@ -55,6 +55,26 @@ class MyCommand extends Command
 
 ```
 
-to run you command type:
+### Registering Your Commands
 
-`php legato example:command` and the output will be "This is a sample command."
+To register your commands, simple add then to the `app/commands/register.php` like so 
+
+```php
+
+<?php
+
+return [
+    \App\Command\Example::class,
+    \App\Command\MyCommand::class,
+];
+
+```
+make sure to use the fully qualified class name as shown in the code snippet above i.e. include namespace if any
+
+### Running You Command
+
+To run you command type:
+
+`php legato example:command` 
+
+and the output based on the example here will be "This is a sample command."
